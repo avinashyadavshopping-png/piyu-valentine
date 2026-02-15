@@ -22,14 +22,16 @@
         }
 
         h1 {
-            margin-top: 15%;
-            font-size: 50px;
+            margin-top: 12%;
+            font-size: 45px;
         }
 
         #message {
             font-size: 22px;
-            margin-top: 20px;
-            height: 60px;
+            margin: 20px auto;
+            width: 80%;
+            min-height: 100px;
+            white-space: pre-line;
         }
 
         button {
@@ -45,14 +47,14 @@
             background: white;
             color: #ff1e56;
             left: 40%;
-            top: 65%;
+            top: 70%;
         }
 
         #no {
             background: red;
             color: white;
             left: 55%;
-            top: 65%;
+            top: 70%;
         }
 
         .heart {
@@ -66,11 +68,14 @@
             to { transform: translateY(-10vh); opacity: 0; }
         }
 
-        canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            pointer-events: none;
+        @keyframes dance {
+            0% { transform: rotate(-15deg) scale(1); }
+            100% { transform: rotate(15deg) scale(1.1); }
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px pink; }
+            to { text-shadow: 0 0 30px red; }
         }
     </style>
 </head>
@@ -79,17 +84,11 @@
 <div id="countdown">3</div>
 
 <div id="mainContent">
-    <h1>Piyu 💖 Will You Be My Valentine? 💌</h1>
+    <h1>Piyu 💖</h1>
     <div id="message"></div>
     <button id="yes" onclick="yesClicked()">YES 💖</button>
     <button id="no">NO 💔</button>
 </div>
-
-<audio autoplay loop>
-    <source src="your-song.mp3" type="audio/mpeg">
-</audio>
-
-<canvas id="fireworks"></canvas>
 
 <script>
     // Countdown
@@ -107,26 +106,31 @@
         }
     }, 1000);
 
-    // Typing animation
-    const text = "Since the day I met you, my world became more beautiful... 💕";
+    // Shayari typing effect
+    const text = 
+`Tere naam se shuru, tere naam pe khatam meri kahani ho... 💖
+Tu haan keh de Piyu, bas itni si meri zindagani ho... 💌
+Har saans mein tera hi zikr rahe,
+Har din mera sirf tera Valentine ho... 🌹
+
+Will You Be My Valentine? 💍`;
+
     let index = 0;
 
     function typeMessage() {
         if (index < text.length) {
             document.getElementById("message").innerHTML += text.charAt(index);
             index++;
-            setTimeout(typeMessage, 50);
+            setTimeout(typeMessage, 40);
         }
     }
 
-    // NO button runs away faster
+    // NO button runs away
     const noBtn = document.getElementById("no");
-    let speedBoost = 0;
 
     noBtn.addEventListener("mouseover", function() {
-        speedBoost += 20;
         const x = Math.random() * (window.innerWidth - 150);
-        const y = Math.random() * (window.innerHeight - 100);
+        const y = Math.random() * (window.innerHeight - 150);
         noBtn.style.left = x + "px";
         noBtn.style.top = y + "px";
     });
@@ -137,38 +141,49 @@
         heart.classList.add("heart");
         heart.innerHTML = "💖";
         heart.style.left = Math.random() * 100 + "vw";
-        heart.style.fontSize = Math.random() * 20 + 20 + "px";
         document.body.appendChild(heart);
         setTimeout(() => heart.remove(), 6000);
     }
     setInterval(createHeart, 300);
 
-    // Fireworks
-    const canvas = document.getElementById("fireworks");
-    const ctx = canvas.getContext("2d");
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    function firework(x, y) {
-        for (let i = 0; i < 50; i++) {
-            ctx.beginPath();
-            ctx.arc(x, y, 3, 0, Math.PI * 2);
-            ctx.fillStyle = "hsl(" + Math.random() * 360 + ", 100%, 50%)";
-            ctx.fill();
-        }
-    }
-
+    // YES clicked
     function yesClicked() {
         document.body.innerHTML = `
-            <canvas id="fireworks"></canvas>
-            <h1 style="margin-top:20%; font-size:60px;">
-                SHE SAID YES 💍💖<br><br>
-                Piyu, Forever Starts Now 😘
-            </h1>
+            <audio autoplay loop>
+                <source src="iloveyou.mp3" type="audio/mpeg">
+            </audio>
+
+            <div style="margin-top:10%; text-align:center; color:white;">
+                
+                <div style="font-size:100px; animation:dance 0.6s infinite alternate;">
+                    💃
+                </div>
+
+                <div style="
+                    font-size:45px; 
+                    margin-top:20px; 
+                    animation:glow 1s infinite alternate;">
+                    I LOVE YOU PRIYANKA BBY 💖😘
+                </div>
+
+                <div style="
+                    font-size:28px; 
+                    margin-top:20px; 
+                    color:#ff4d6d;">
+                    Mujhe pata tha you will say YES! 😌💍
+                </div>
+
+                <div style="
+                    font-size:22px;
+                    margin-top:40px;
+                    opacity:0.8;">
+                    — Yours, Avinash ❤️
+                </div>
+            </div>
         `;
-        firework(window.innerWidth/2, window.innerHeight/2);
     }
 </script>
 
 </body>
 </html>
+
